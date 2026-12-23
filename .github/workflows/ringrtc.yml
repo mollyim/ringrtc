@@ -19,7 +19,7 @@ jobs:
       run: npm ci
       working-directory: src/node
     - name: Check Rust and TypeScript format
-      run: ./bin/ci/check-format
+      run: ./bin/ci/check-format.sh
 
   lints:
     name: Lints
@@ -38,25 +38,27 @@ jobs:
         cache-workspaces: |
           .
           call_sim/docker/signaling_server
+    - name: Shell extensions
+      run: ./bin/ci/lint-shell-extensions.sh
     - name: ShellCheck
-      run: ./bin/ci/lint-shell
+      run: ./bin/ci/lint-shell.sh
     - name: Python lints
-      run: ./bin/ci/lint-python
+      run: ./bin/ci/lint-python.sh
     - name: Check acknowledgments
-      run: ./bin/ci/check-acknowledgments
+      run: ./bin/ci/check-acknowledgments.sh
     - name: Check FFI header
-      run: ./bin/generate-ffi-header --verify
+      run: ./bin/generate-ffi-header.sh --verify
     - name: Check FFI version marker
-      run: ./bin/check-ffi-version
+      run: ./bin/check-ffi-version.sh
     - name: Check Swift package
-      run: ./bin/check-swift-package
+      run: ./bin/check-swift-package.sh
     - name: Clippy
       run: ./bin/ci/clippy.sh
     - name: Install for node
       run: npm ci
       working-directory: src/node
     - name: TypeScript lints
-      run: ./bin/ci/lint-node
+      run: ./bin/ci/lint-node.sh
 
   tests:
     name: Tests
@@ -67,7 +69,7 @@ jobs:
     - uses: actions/checkout@v6
     - uses: ./.github/actions/setup-rust
     - name: Run rust tests
-      run: cd src/rust && ./scripts/run-tests
+      run: cd src/rust && ./scripts/run-tests.sh
 
   electron:
     name: Electron Tests
@@ -299,7 +301,7 @@ jobs:
         tools: cbindgen
         cache-workspaces: . -> out/build
     - run: sudo xcodes select $(cat src/ios/SignalRingRTC/.xcode-version)
-    - run: bin/run-ios-tests
+    - run: bin/run-ios-tests.sh
       env:
         TEST_RUNNER_RINGRTC_MAX_LOG_LEVEL: 2 # warnings only
 

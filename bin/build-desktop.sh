@@ -15,7 +15,7 @@ TARGET_ARCH=${TARGET_ARCH:-$(uname -m)}
 
 usage()
 {
-    echo 'usage: build-desktop [-d|-r|-c] [--webrtc-only|--ringrtc-only] [--archive-webrtc] [--test-ringrtc-adm] [--call_sim-cli|--gctc|--direct]
+    echo "usage: $0 [-d|-r|-c] [--webrtc-only|--ringrtc-only] [--archive-webrtc] [--test-ringrtc-adm] [--call_sim-cli|--gctc|--direct]
     where:
         -d to create a debug build (default)
         -r to create a release build
@@ -30,7 +30,7 @@ usage()
         --gctc builds the group_call binary instead of the ringrtc library
         --direct builds the direct binary instead of the ringrtc library
 
-        --archive-webrtc generates an archive suitable for later --ringrtc-only builds'
+        --archive-webrtc generates an archive suitable for later --ringrtc-only builds"
 }
 
 clean()

@@ -30,6 +30,6 @@ for file in "${MARKER_FILES[@]}"; do
 done
 
 if [[ -n "${STALE}" ]]; then
-    echo 'note: rename the marker in the Rust and Swift files, then run bin/generate-ffi-header' >&2
+    echo 'note: rename the marker in the Rust and Swift files, then run bin/generate-ffi-header.sh' >&2
     exit 1
 fi

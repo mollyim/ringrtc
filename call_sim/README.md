@@ -152,16 +152,4 @@ For this reason, it is recommended that you pre-build the image:
     docker build -t visqol .
 
 ### Building the cli
-You might be able to build the `call_sim-cli` on a Mac arm64 machine directly. But for now, you need to cross-compile
-on a Linux amd64 machine. These commands have worked and include some dependency updates, which may or may not be
-needed:
-
-    sudo apt install crossbuild-essential-arm64
-    rustup target add aarch64-unknown-linux-gnu
-    ./bin/prepare-workspace unix
-    src/webrtc/src/build/linux/sysroot_scripts/install-sysroot.py --arch=arm64
-    export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc
-    TARGET_ARCH=arm64 OUTPUT_DIR=out_arm ./bin/call_sim-cli --release
-
-The resulting `src/rust/target/release/call_sim-cli` file can be copied to your Mac amd64 machine or run in-place if
-using Linux/Ubuntu.
+Use the `call_sim-cli` make target. For now, this is only supported on linux.

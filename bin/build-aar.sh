@@ -17,7 +17,7 @@ if [ "${BUILD_WHAT}" = "ringrtc" ]; then
   BUILD_WHAT_FLAG="--ringrtc-only"
 fi
 
-"${0}.py"                                  \
+"$(dirname "$0")/build-aar.py"             \
     --build-dir="${OUTPUT_DIR}"            \
     --webrtc-src-dir="${WEBRTC_SRC_DIR}"   \
     --gradle-dir="${PROJECT_DIR}"          \
@@ -25,4 +25,4 @@ fi
     --webrtc-version="${WEBRTC_VERSION}"   \
     --ndk-version="${ANDROID_NDK_VERSION}" \
     ${BUILD_WHAT_FLAG}                     \
-    "$@" 
+    "$@"

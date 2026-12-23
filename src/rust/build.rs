@@ -142,7 +142,7 @@ fn fetch_webrtc_artifact(
     target_arch: &str,
     artifact_out_dir: &str,
 ) -> Result<(), String> {
-    let fetch_script = format!("{}/bin/fetch-artifact", project_dir());
+    let fetch_script = format!("{}/bin/fetch-artifact.sh", project_dir());
     let platform = format!("{}-{}", target_os, target_arch);
     eprintln!(
         "Fetching prebuilt webrtc for {} and outputting to {}...",
@@ -174,7 +174,7 @@ fn fetch_webrtc_artifact(
         .arg(platform);
     let output = command
         .output()
-        .expect("bin/fetch-artifact failed to complete");
+        .expect("bin/fetch-artifact.sh failed to complete");
 
     if !output.status.success() {
         // debug format shows captured stdout/stderr

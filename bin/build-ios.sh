@@ -26,7 +26,7 @@ set -e
 
 usage()
 {
-    echo 'usage: build-ios [-d|-r|-c] [--webrtc-only|--ringrtc-only] [--archive-webrtc] [--archive-ringrtc] [--host-sim-only]
+    echo "usage: $0 [-d|-r|-c] [--webrtc-only|--ringrtc-only] [--archive-webrtc] [--archive-ringrtc] [--host-sim-only]
     where:
         -d is for debug builds
         -r is for release builds (default)
@@ -42,7 +42,7 @@ usage()
             architecture (and no other slices)
         
         If no options are specified, everything is built with
-        release configuration, for all slices.'
+        release configuration, for all slices."
 }
 
 clean()
@@ -212,7 +212,7 @@ then
   LIBRARY_ARGS+=(-library "${SIMULATOR_LIBRARY_DIR}/libringrtc.a")
   xcodebuild -create-xcframework "${LIBRARY_ARGS[@]}" -output "${XCFRAMEWORK}"
 
-  "${BIN_DIR}"/generate-ffi-header
+  "${BIN_DIR}"/generate-ffi-header.sh
 
   if [[ -n "${ARCHIVE_RINGRTC}" ]]
   then

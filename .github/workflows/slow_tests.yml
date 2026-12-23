@@ -41,7 +41,7 @@ jobs:
         cache-key: slow-tests
         cache-workspaces: . -> out/build
     - run: sudo xcodes select $(cat src/ios/SignalRingRTC/.xcode-version)
-    - run: bin/build-ios --release --ringrtc-only
+    - run: bin/build-ios.sh --release --ringrtc-only
     - run: xcodebuild build-for-testing -scheme SignalRingRTC-Package -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
       env:
         RINGRTC_FFI_XCFRAMEWORK: out/release/LibRingRTCFfi.xcframework

@@ -9,9 +9,9 @@ set -euo pipefail
 
 usage()
 {
-    echo 'usage: update-changelog NEW_VERSION [PREVIOUS_VERSION]
+    echo "usage: $0 NEW_VERSION [PREVIOUS_VERSION]
     Adds a CHANGELOG.md entry for NEW_VERSION listing the commits since the vPREVIOUS_VERSION tag,
-    or since the latest release tag if PREVIOUS_VERSION is not given. Versions have no leading "v".'
+    or since the latest release tag if PREVIOUS_VERSION is not given. Versions have no leading \"v\"."
 }
 
 if [[ $# -lt 1 || $# -gt 2 || "$1" == "-h" || "$1" == "--help" ]]; then

@@ -74,14 +74,14 @@ jobs:
           sed -i -E "s/ringrtcVersion_[0-9]+_[0-9]+_[0-9]+/$MARKER/" \
             src/rust/src/ios/api/call_manager_interface.rs \
             src/ios/SignalRingRTC/SignalRingRTC/FFIVersion.swift
-          ./bin/generate-ffi-header
-          ./bin/check-ffi-version
+          ./bin/generate-ffi-header.sh
+          ./bin/check-ffi-version.sh
 
       - name: Regenerate acknowledgments
         run: ./bin/regenerate_acknowledgments.sh
 
       - name: Update CHANGELOG.md
-        run: ./bin/update-changelog "$NEW_VERSION" ${PREVIOUS_VERSION:+"$PREVIOUS_VERSION"}
+        run: ./bin/update-changelog.sh "$NEW_VERSION" ${PREVIOUS_VERSION:+"$PREVIOUS_VERSION"}
 
       - name: Show diff
         run: git status && git diff --stat

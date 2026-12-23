@@ -186,7 +186,7 @@ def main() -> None:
 
     if archive_file.endswith('.xcframework.zip'):
         # The zip contains a top-level WebRTC.xcframework, which goes in the same place
-        # bin/build-ios puts it. Use ditto (which created the archive) to preserve its metadata.
+        # bin/build-ios.sh puts it. Use ditto (which created the archive) to preserve its metadata.
         build_mode = 'debug' if args.debug else 'release'
         extract_dir = os.path.join(args.output_dir, build_mode)
         print("extracting {} to {}".format(archive_file, extract_dir), file=sys.stderr)

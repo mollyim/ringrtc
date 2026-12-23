@@ -104,8 +104,8 @@ jobs:
       with:
         node-version-file: 'src/node/.nvmrc'
 
-    - run: ./bin/fetch-artifact --platform linux-x64 --release
-    - run: ./bin/build-desktop --ringrtc-only --release
+    - run: ./bin/fetch-artifact.sh --platform linux-x64 --release
+    - run: ./bin/build-desktop.sh --ringrtc-only --release
 
     - name: Generate x64 attestation
       uses: actions/attest@59d89421af93a897026c735860bf21b6eb4f7b26 # v4.1.0
@@ -157,8 +157,8 @@ jobs:
       with:
         node-version-file: 'src/node/.nvmrc'
 
-    - run: ./bin/fetch-artifact --platform linux-arm64 --release
-    - run: TARGET_ARCH=arm64 ./bin/build-desktop --ringrtc-only --release
+    - run: ./bin/fetch-artifact.sh --platform linux-arm64 --release
+    - run: TARGET_ARCH=arm64 ./bin/build-desktop.sh --ringrtc-only --release
 
     - name: Generate arm64 attestation
       uses: actions/attest@59d89421af93a897026c735860bf21b6eb4f7b26 # v4.1.0
@@ -210,13 +210,13 @@ jobs:
       with:
         node-version-file: 'src/node/.nvmrc'
 
-    - run: sh ./bin/fetch-artifact --platform windows-x64 --release
-    - run: sh ./bin/build-desktop --ringrtc-only --release
+    - run: sh ./bin/fetch-artifact.sh --platform windows-x64 --release
+    - run: sh ./bin/build-desktop.sh --ringrtc-only --release
 
-    - run: sh ./bin/fetch-artifact --platform windows-arm64 --release -o out-arm
+    - run: sh ./bin/fetch-artifact.sh --platform windows-arm64 --release -o out-arm
     - run: echo "TARGET_ARCH=arm64" >> $env:GITHUB_ENV
     - run: echo "OUTPUT_DIR=out-arm" >> $env:GITHUB_ENV
-    - run: sh ./bin/build-desktop --ringrtc-only --release
+    - run: sh ./bin/build-desktop.sh --ringrtc-only --release
 
     - name: Upload Desktop Artifacts
       uses: actions/upload-artifact@v7
@@ -282,11 +282,11 @@ jobs:
       with:
         node-version-file: 'src/node/.nvmrc'
 
-    - run: ./bin/fetch-artifact --platform mac-x64 --release
-    - run: TARGET_ARCH=x64 OUTPUT_DIR=out ./bin/build-desktop --ringrtc-only --release
+    - run: ./bin/fetch-artifact.sh --platform mac-x64 --release
+    - run: TARGET_ARCH=x64 OUTPUT_DIR=out ./bin/build-desktop.sh --ringrtc-only --release
 
-    - run: ./bin/fetch-artifact --platform mac-arm64 --release -o out-arm
-    - run: TARGET_ARCH=arm64 OUTPUT_DIR=out-arm ./bin/build-desktop --ringrtc-only --release
+    - run: ./bin/fetch-artifact.sh --platform mac-arm64 --release -o out-arm
+    - run: TARGET_ARCH=arm64 OUTPUT_DIR=out-arm ./bin/build-desktop.sh --ringrtc-only --release
 
     - name: Generate x64 attestation
       uses: actions/attest@59d89421af93a897026c735860bf21b6eb4f7b26 # v4.1.0

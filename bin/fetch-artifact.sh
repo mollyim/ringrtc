@@ -10,7 +10,7 @@ set -e
 # shellcheck source=bin/env.sh
 . "$(dirname "$0")"/env.sh
 
-"${0}.py"                                \
+"$(dirname "$0")/fetch-artifact.py"      \
     --output-dir="${OUTPUT_DIR}"         \
     --webrtc-version="${WEBRTC_VERSION}" \
     "$@"

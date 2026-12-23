@@ -17,9 +17,9 @@ cd "$(dirname "$0")"/..
 
 usage()
 {
-    echo 'usage: generate-ffi-header [--verify]
+    echo "usage: $0 [--verify]
     where:
-        --verify checks that the committed header is up to date instead of writing it'
+        --verify checks that the committed header is up to date instead of writing it"
 }
 
 VERIFY=
@@ -62,6 +62,6 @@ generate "${GENERATED}"
 
 if ! diff -u "${HEADER}" "${GENERATED}"; then
     echo "error: ${HEADER} is out of date" >&2
-    echo 'note: regenerate it by running bin/generate-ffi-header' >&2
+    echo "note: regenerate it by running $0" >&2
     exit 1
 fi

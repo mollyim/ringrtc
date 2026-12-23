@@ -9,7 +9,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"/..
 
-bin/build-ios --ringrtc-only --host-sim-only
+bin/build-ios.sh --ringrtc-only --host-sim-only
 export RINGRTC_FFI_XCFRAMEWORK=out/release/LibRingRTCFfi.xcframework
 
 # Pick the first available iPhone on the newest installed iOS runtime.

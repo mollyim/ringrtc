@@ -52,7 +52,7 @@ mkdir -p "$OUTPUT_DIR"
 echo "WEBRTC_PLATFORM=$WEBRTC_PLATFORM" > "${OUTPUT_DIR}/platform.env"
 
 # WebRTC checkout
-"$BIN_DIR"/gsync-webrtc "$WEBRTC_REVISION"
+"$BIN_DIR"/gsync-webrtc.sh "$WEBRTC_REVISION"
 
 # shellcheck disable=SC2317
 echo "WEBRTC_PLATFORM=$WEBRTC_PLATFORM" > "${OUTPUT_DIR}/${WEBRTC_PLATFORM}.env"

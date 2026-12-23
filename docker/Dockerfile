@@ -16,13 +16,13 @@
 # image also builds on linux/arm64.
 #
 # In the container, in /src:
-#   cd src/rust && ./scripts/run-tests                 # Rust tests, with WebRTC simulated (also run by the build)
-#   bin/build-desktop --release --ringrtc-only         # src/node/build/linux/libringrtc-*.node
-#   OUTPUT_DIR=out/android bin/build-aar --release --ringrtc-only
+#   cd src/rust && ./scripts/run-tests.sh              # Rust tests, with WebRTC simulated (also run by the build)
+#   bin/build-desktop.sh --release --ringrtc-only      # src/node/build/linux/libringrtc-*.node
+#   OUTPUT_DIR=out/android bin/build-aar.sh --release --ringrtc-only
 #                                                      # out/android/gradle/outputs/aar/*.aar
 #
-# Android builds use out/android because bin/build-aar deletes out/release, where the Linux build
-# keeps its prebuilt WebRTC.
+# Android builds use out/android because bin/build-aar.sh deletes out/release,
+# where the Linux build keeps its prebuilt WebRTC.
 
 ARG BUILD_ANDROID=true
 
@@ -156,11 +156,11 @@ RUN cargo chef cook --no-build --recipe-path recipe.json \
     && cargo fetch --locked \
     && rm recipe.json
 
-COPY bin/env.sh bin/fetch-artifact bin/fetch-artifact.py /src/bin/
+COPY bin/env.sh bin/fetch-artifact.sh bin/fetch-artifact.py /src/bin/
 COPY config/ /src/config/
-RUN bin/fetch-artifact --platform desktop --release \
+RUN bin/fetch-artifact.sh --platform desktop --release \
     && if [ "${BUILD_ANDROID}" = true ]; then \
-        OUTPUT_DIR=/src/out/android bin/fetch-artifact --platform android --release; \
+        OUTPUT_DIR=/src/out/android bin/fetch-artifact.sh --platform android --release; \
     fi
 
 
@@ -197,10 +197,10 @@ WORKDIR /src
 # Build once so later builds work offline; the AAR build also downloads the Gradle plugins and SDK parts.
 RUN cargo build --locked -p mrp -p ringrtc --features sim \
     && cargo test --locked -p mrp -p ringrtc --features sim --no-run
-RUN bin/build-desktop --release --ringrtc-only
-RUN if [ "${BUILD_ANDROID}" = true ]; then OUTPUT_DIR=/src/out/android bin/build-aar --release --ringrtc-only; fi
+RUN bin/build-desktop.sh --release --ringrtc-only
+RUN if [ "${BUILD_ANDROID}" = true ]; then OUTPUT_DIR=/src/out/android bin/build-aar.sh --release --ringrtc-only; fi
 
-RUN cd src/rust && (./scripts/run-tests || echo "WARNING: src/rust/scripts/run-tests reported failures")
+RUN cd src/rust && (./scripts/run-tests.sh || echo "WARNING: src/rust/scripts/run-tests.sh reported failures")
 
 # Later cargo commands must not reach the network, so that a missing dependency fails right away
 # instead of stalling on the registry.

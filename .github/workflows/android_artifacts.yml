@@ -62,9 +62,9 @@ jobs:
         distribution: temurin
         java-version: ${{ steps.tool-versions.outputs.java }}
 
-    - run: ./bin/fetch-artifact --platform android --release
+    - run: ./bin/fetch-artifact.sh --platform android --release
 
-    - run: ./bin/build-aar --ringrtc-only --release
+    - run: ./bin/build-aar.sh --ringrtc-only --release
       if: ${{ inputs.dry_run }}
 
     - id: gcp-auth
@@ -75,7 +75,7 @@ jobs:
         service_account: 'github-actions@signal-build-artifacts.iam.gserviceaccount.com'
         token_format: 'access_token'
 
-    - run: ./bin/build-aar --ringrtc-only --release
+    - run: ./bin/build-aar.sh --ringrtc-only --release
       if: ${{ !inputs.dry_run }}
       env:
         CLOUDSDK_AUTH_ACCESS_TOKEN: ${{ steps.gcp-auth.outputs.access_token }}

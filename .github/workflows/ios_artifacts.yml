@@ -53,7 +53,7 @@ jobs:
         tools: cbindgen
         cache: false
     - run: sudo xcodes select 26.1.1
-    - run: ./bin/build-ios --ringrtc-only --archive-ringrtc --release
+    - run: ./bin/build-ios.sh --ringrtc-only --archive-ringrtc --release
     - name: Output Artifact Checksum
       run: 'sha256sum out/ringrtc-ios-build-v*.xcframework.zip | tee -a $GITHUB_STEP_SUMMARY'
 

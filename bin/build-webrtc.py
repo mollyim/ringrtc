@@ -127,22 +127,22 @@ Build type      : {}
 
         if args.target == 'android':
             # Prepare workspace
-            run_cmd(args.dry_run, ['bin/prepare-workspace', 'android'], env=env)
+            run_cmd(args.dry_run, ['bin/prepare-workspace.sh', 'android'], env=env)
 
             # Build WebRTC for android
             for build_type in build_types:
                 run_cmd(args.dry_run,
-                        ['bin/build-aar', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                        ['bin/build-aar.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                         env=env)
         elif args.target == 'linux':
             # Prepare workspace
-            run_cmd(args.dry_run, ['bin/prepare-workspace', 'unix'], env=env)
+            run_cmd(args.dry_run, ['bin/prepare-workspace.sh', 'unix'], env=env)
 
             # Build WebRTC for x86_64
             env['TARGET_ARCH'] = "x64"
             for build_type in build_types:
                 run_cmd(args.dry_run,
-                        ['bin/build-desktop', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                        ['bin/build-desktop.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                         env=env)
 
             # Build WebRTC for arm64
@@ -153,7 +153,7 @@ Build type      : {}
             env['OUTPUT_DIR'] = "out_arm"
             for build_type in build_types:
                 run_cmd(args.dry_run,
-                        ['bin/build-desktop', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                        ['bin/build-desktop.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                         env=env)
 
     elif args.target == 'ios' or args.target == 'mac':
@@ -171,53 +171,53 @@ Build type      : {}
 
         if args.target == 'ios':
             # Prepare workspace
-            run_cmd(args.dry_run, ['bin/prepare-workspace', 'ios'], env=env)
+            run_cmd(args.dry_run, ['bin/prepare-workspace.sh', 'ios'], env=env)
 
             # Ensure this library path exists so that the build succeeds
             run_cmd(args.dry_run, ['sudo', 'mkdir', '-p', '/usr/local/lib'])
 
             for build_type in build_types:
                 run_cmd(args.dry_run,
-                        ['bin/build-ios', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                        ['bin/build-ios.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                         env=env)
 
         elif args.target == 'mac':
             # Prepare workspace
-            run_cmd(args.dry_run, ['bin/prepare-workspace', 'mac'], env=env)
+            run_cmd(args.dry_run, ['bin/prepare-workspace.sh', 'mac'], env=env)
 
             env['TARGET_ARCH'] = "x64"
             for build_type in build_types:
                 run_cmd(args.dry_run,
-                        ['bin/build-desktop', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                        ['bin/build-desktop.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                         env=env)
 
             env['TARGET_ARCH'] = "arm64"
             env['OUTPUT_DIR'] = "out_arm"
             for build_type in build_types:
                 run_cmd(args.dry_run,
-                        ['bin/build-desktop', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                        ['bin/build-desktop.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                         env=env)
 
     elif args.target == 'windows':
         bash = 'C:\\Program Files\\Git\\bin\\bash.exe'
 
         # Prepare workspace
-        run_cmd(args.dry_run, [bash, 'bin/prepare-workspace', 'windows'], env=env)
+        run_cmd(args.dry_run, [bash, 'bin/prepare-workspace.sh', 'windows'], env=env)
 
         env['TARGET_ARCH'] = "x64"
         for build_type in build_types:
             run_cmd(args.dry_run,
-                    [bash, 'bin/build-desktop', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                    [bash, 'bin/build-desktop.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                     env=env)
 
         # Prepare workspace for arm
         env['OUTPUT_DIR'] = "out_arm"
-        run_cmd(args.dry_run, [bash, 'bin/prepare-workspace', 'windows'], env=env)
+        run_cmd(args.dry_run, [bash, 'bin/prepare-workspace.sh', 'windows'], env=env)
 
         env['TARGET_ARCH'] = "arm64"
         for build_type in build_types:
             run_cmd(args.dry_run,
-                    [bash, 'bin/build-desktop', '--webrtc-only', '--archive-webrtc', '--' + build_type],
+                    [bash, 'bin/build-desktop.sh', '--webrtc-only', '--archive-webrtc', '--' + build_type],
                     env=env)
 
 

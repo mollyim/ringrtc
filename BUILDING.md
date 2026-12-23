@@ -258,15 +258,15 @@ If the "open files" value is small, such as 256, try increasing it:
 
 To build and run tests on an iOS simulator:
 
-    bin/run-ios-tests
+    bin/run-ios-tests.sh
 
 Extra arguments go to `xcodebuild`, for example
-`bin/run-ios-tests -only-testing:SignalRingRTCTests/CallLinkTests`.
+`bin/run-ios-tests.sh -only-testing:SignalRingRTCTests/CallLinkTests`.
 
 To run the tests from Xcode, build `out/release/LibRingRTCFfi.xcframework` for the simulator, quit
 Xcode if it is open, and then open the package with `RINGRTC_FFI_XCFRAMEWORK` set:
 
-    bin/build-ios --ringrtc-only --host-sim-only
+    bin/build-ios.sh --ringrtc-only --host-sim-only
     RINGRTC_FFI_XCFRAMEWORK=out/release/LibRingRTCFfi.xcframework xed .
 
 Some of the tests rely on creating incoming connections, which your system "Firewall Options" may
@@ -286,9 +286,9 @@ We use `rustfmt` to keep the rust code tidy. To run:
 
 To run all CI checks and get a list of the ones that failed, run:
 
-    bin/ci/run-checks
+    bin/ci/run-checks.sh
 
-You can also run them individually, such as `bin/ci/run-checks clippy shell`; `bin/ci/run-checks --help` lists them and
+You can also run them individually, such as `bin/ci/run-checks.sh clippy shell`; `bin/ci/run-checks.sh --help` lists them and
 the script behind each one.
 
 ### Docker
@@ -297,7 +297,7 @@ the script behind each one.
 of its dependencies in the image, so builds and tests in the container work without network access:
 
     docker build --platform linux/amd64 -f docker/Dockerfile -t ringrtc .
-    docker run --rm -it --network none ringrtc bash -c 'cd src/rust && ./scripts/run-tests'
+    docker run --rm -it --network none ringrtc bash -c 'cd src/rust && ./scripts/run-tests.sh'
 
 Pass `--build-arg BUILD_ANDROID=false` to build for Linux only, which also works on `linux/arm64`. The
 comment at the top of `docker/Dockerfile` lists the build commands to use in the container.

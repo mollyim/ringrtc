@@ -38,7 +38,7 @@ help:
 	$(Q) echo
 	$(Q) echo "You can optionally specify TARGET_ARCH for the electron target to "
 	$(Q) echo "request a cross-build, but the default is building for the host "
-	$(Q) echo "architecture. (see bin/build-desktop for requirements)"
+	$(Q) echo "architecture. (see bin/build-desktop.sh for requirements)"
 	$(Q) echo
 	$(Q) echo "Specify PREPARE_WORKSPACE=1 to request a sync of WebRTC code."
 	$(Q) echo "For example:"
@@ -74,30 +74,30 @@ android: PLATFORM := android
 android:
 	$(Q) if [ "$(TYPE)" = "debug" ] ; then \
 		echo "Android: debug build"; \
-		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-aar --debug; \
+		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-aar.sh --debug; \
 	else \
 		echo "Android: Release build"; \
-		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-aar --release; \
+		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-aar.sh --release; \
 	fi
 
 ios: PLATFORM := ios
 ios:
 	$(Q) if [ "$(TYPE)" = "debug" ] ; then \
 		echo "iOS: Debug build" ; \
-		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-ios -d ; \
+		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-ios.sh -d ; \
 	else \
 		echo "iOS: Release build" ; \
-		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-ios ; \
+		BUILD_WHAT="$(BUILD_WHAT)" ./bin/build-ios.sh ; \
 	fi
 
 electron: PLATFORM ?= desktop
 electron:
 	$(Q) if [ "$(TYPE)" = "debug" ] ; then \
 		echo "Electron: Debug build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -d ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -d ; \
 	else \
 		echo "Electron: Release build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -r ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -r ; \
 	fi
 	$(Q) (cd src/node && npm install && npm run build)
 
@@ -105,37 +105,37 @@ direct: PLATFORM ?= desktop
 direct:
 	$(Q) if [ "$(TYPE)" = "release" ] ; then \
 		echo "direct: Release build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -r --direct ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -r --direct ; \
 	else \
 		echo "direct: Debug build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -d --direct ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -d --direct ; \
 	fi
 
 gctc: PLATFORM ?= desktop
 gctc:
 	$(Q) if [ "$(TYPE)" = "release" ] ; then \
 		echo "gctc: Release build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -r --gctc ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -r --gctc ; \
 	else \
 		echo "gctc: Debug build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -d --gctc ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -d --gctc ; \
 	fi
 
 call_sim-cli: PLATFORM ?= desktop
 call_sim-cli:
 	$(Q) if [ "$(TYPE)" = "debug" ] ; then \
 		echo "call_sim-cli: Debug build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -d --call_sim-cli ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -d --call_sim-cli ; \
 	else \
 		echo "call_sim-cli: Release build" ; \
-		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop -r --call_sim-cli ; \
+		BUILD_WHAT=$(BUILD_WHAT) ./bin/build-desktop.sh -r --call_sim-cli ; \
 	fi
 
 PHONY += clean
 clean:
-	$(Q) ./bin/build-aar --clean
-	$(Q) ./bin/build-ios --clean
-	$(Q) ./bin/build-desktop --clean
+	$(Q) ./bin/build-aar.sh --clean
+	$(Q) ./bin/build-ios.sh --clean
+	$(Q) ./bin/build-desktop.sh --clean
 	$(Q) rm -rf ./src/webrtc/src/out
 
 PHONY += distclean
@@ -149,10 +149,10 @@ distclean:
 
 PHONY += prepare_workspace
 prepare_workspace:
-	$(Q) ./bin/prepare-workspace "$(PLATFORM)"
+	$(Q) ./bin/prepare-workspace.sh "$(PLATFORM)"
 
 PHONY += fetch_artifact
 fetch_artifact:
-	$(Q) ./bin/fetch-artifact -p "$(PLATFORM)"
+	$(Q) ./bin/fetch-artifact.sh -p "$(PLATFORM)"
 
 .PHONY: $(PHONY)
