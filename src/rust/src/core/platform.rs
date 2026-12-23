@@ -29,6 +29,8 @@ use crate::{
 /// implement.
 pub trait PlatformItem: Sync + Send + 'static {}
 
+impl PlatformItem for () {}
+
 /// A trait describing the interface an operating system platform must
 /// implement for calling.
 pub trait Platform: sfu::Delegate + fmt::Debug + fmt::Display + Send + Sized + 'static {
@@ -40,6 +42,9 @@ pub trait Platform: sfu::Delegate + fmt::Debug + fmt::Display + Send + Sized + '
 
     /// Opaque application specific call context.
     type AppCallContext: PlatformItem + Clone;
+
+    /// Opaque application specific metadata about a received call message.
+    type AppCallMessageMetadata: PlatformItem + Clone;
 
     /// Inform the client application that a call should be started.
     fn on_start_call(
@@ -207,12 +212,16 @@ pub trait Platform: sfu::Delegate + fmt::Debug + fmt::Display + Send + Sized + '
 
     // Group Calls
 
+    /// `metadata` belongs to the received ring message that caused this
+    /// update. For an [`ExpiredRequest`](group_call::RingUpdate::ExpiredRequest)
+    /// sent when a ring times out, it is the metadata of the original ring.
     fn group_call_ring_update(
         &self,
         group_id: group_call::GroupId,
         ring_id: group_call::RingId,
         sender: UserId,
         update: group_call::RingUpdate,
+        metadata: Self::AppCallMessageMetadata,
     );
 
     fn request_membership_proof(&self, client_id: group_call::ClientId);

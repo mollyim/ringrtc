@@ -449,9 +449,24 @@ pub unsafe extern "C" fn Java_org_signal_ringrtc_CallManager_ringrtcReceivedCall
     local_device_id: jint,
     message: JByteArray,
     message_age_sec: jlong,
+    message_timestamp: JObject,
 ) {
     unowned_env
         .with_env(|env| -> Result<()> {
+            let message_timestamp = if message_timestamp.is_null() {
+                None
+            } else {
+                Some(
+                    env.call_method(
+                        &message_timestamp,
+                        jni_str!("longValue"),
+                        jni_sig!(() -> long),
+                        &[],
+                    )?
+                    .into_long()?,
+                )
+            };
+
             call_manager::received_call_message(
                 env,
                 call_manager as *mut AndroidCallManager,
@@ -460,6 +475,7 @@ pub unsafe extern "C" fn Java_org_signal_ringrtc_CallManager_ringrtcReceivedCall
                 local_device_id as DeviceId,
                 message,
                 message_age_sec as u64,
+                message_timestamp,
             )
         })
         .resolve::<ThrowCallException>();

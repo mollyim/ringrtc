@@ -79,6 +79,7 @@ pub struct GroupCallRingUpdate {
     pub ring_id: group_call::RingId,
     pub sender_id: UserId,
     pub update: group_call::RingUpdate,
+    pub metadata: SimPlatformItem,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -142,6 +143,7 @@ impl Platform for SimPlatform {
     type AppIncomingMedia = SimPlatformItem;
     type AppRemotePeer = SimPlatformItem;
     type AppCallContext = SimPlatformItem;
+    type AppCallMessageMetadata = SimPlatformItem;
 
     fn on_start_call(
         &self,
@@ -624,6 +626,7 @@ impl Platform for SimPlatform {
         ring_id: group_call::RingId,
         sender_id: UserId,
         update: group_call::RingUpdate,
+        metadata: Self::AppCallMessageMetadata,
     ) {
         self.group_call_ring_updates
             .lock()
@@ -633,6 +636,7 @@ impl Platform for SimPlatform {
                 ring_id,
                 sender_id,
                 update,
+                metadata,
             });
     }
 

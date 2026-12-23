@@ -401,6 +401,7 @@ impl CallEndpoint {
                 local_device_id,
                 group_message,
                 received_at.elapsed(),
+                Default::default(),
             );
         });
     }

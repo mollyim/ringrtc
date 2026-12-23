@@ -1430,7 +1430,8 @@ void Java_org_signal_ringrtc_CallManager_ringrtcReceivedCallMessage(EnvUnowned u
                                                                     jint sender_device_id,
                                                                     jint local_device_id,
                                                                     JByteArray message,
-                                                                    jlong message_age_sec);
+                                                                    jlong message_age_sec,
+                                                                    JObject message_timestamp);
 #endif
 
 #if defined(TARGET_OS_ANDROID)

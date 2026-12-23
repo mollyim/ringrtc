@@ -46,6 +46,17 @@ pub type PeerId = String;
 
 impl PlatformItem for PeerId {}
 
+/// Application metadata about a received call message.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct CallMessageMetadata {
+    /// The application's counter value for when the message was received.
+    pub received_at_counter: f64,
+    /// When the message was received, in milliseconds since the epoch.
+    pub received_at_date: f64,
+}
+
+impl PlatformItem for CallMessageMetadata {}
+
 // This serves as the Platform::AppIncomingMedia
 // But since native MediaStreams are just MediaStreams,
 // we don't need anything here.
@@ -184,6 +195,7 @@ pub enum GroupUpdate {
         ring_id: group_call::RingId,
         sender_id: UserId,
         update: group_call::RingUpdate,
+        metadata: CallMessageMetadata,
     },
     NetworkRouteChanged(group_call::ClientId, NetworkRoute),
     AudioLevels(group_call::ClientId, AudioLevel, Vec<ReceivedAudioLevel>),
@@ -363,6 +375,7 @@ impl fmt::Debug for NativePlatform {
 impl Platform for NativePlatform {
     type AppRemotePeer = PeerId;
     type AppCallContext = NativeCallContext;
+    type AppCallMessageMetadata = CallMessageMetadata;
     type AppIncomingMedia = NativeMediaStream;
 
     fn compare_remotes(
@@ -959,6 +972,7 @@ impl Platform for NativePlatform {
         ring_id: group_call::RingId,
         sender_id: UserId,
         update: group_call::RingUpdate,
+        metadata: Self::AppCallMessageMetadata,
     ) {
         info!("NativePlatform::group_call_ring_update(): id: {}", ring_id);
 
@@ -967,6 +981,7 @@ impl Platform for NativePlatform {
             ring_id,
             sender_id,
             update,
+            metadata,
         });
         if result.is_err() {
             error!("{:?}", result.err());

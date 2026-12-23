@@ -964,6 +964,7 @@ where
         local_device_id: DeviceId,
         message: Vec<u8>,
         message_age: Duration,
+        metadata: <T as Platform>::AppCallMessageMetadata,
     ) {
         handle_api!(
             self,
@@ -972,7 +973,8 @@ where
             sender_device_id,
             local_device_id,
             message,
-            message_age
+            message_age,
+            metadata
         );
     }
 
@@ -1966,6 +1968,7 @@ where
         _local_device_id: DeviceId,
         message: Vec<u8>,
         message_age: Duration,
+        metadata: <T as Platform>::AppCallMessageMetadata,
     ) -> Result<()> {
         info!("handle_received_call_message():");
 
@@ -2005,6 +2008,7 @@ where
                                         group_id.clone(),
                                         ring_id.into(),
                                         sender_uuid.clone(),
+                                        metadata.clone(),
                                     )?;
                                     group_call::RingUpdate::Requested
                                 }
@@ -2024,6 +2028,7 @@ where
                             ring_id.into(),
                             sender_uuid,
                             ring_update,
+                            metadata,
                         );
                     }
                     _ => {
@@ -2079,6 +2084,7 @@ where
                             ring_id.into(),
                             sender_uuid,
                             ring_update,
+                            metadata,
                         );
                     }
                     _ => {
@@ -2118,6 +2124,7 @@ where
         group_id: group_call::GroupId,
         ring_id: group_call::RingId,
         sender_uuid: UserId,
+        metadata: <T as Platform>::AppCallMessageMetadata,
     ) -> Result<()> {
         {
             let mut outstanding_group_rings = self.outstanding_group_rings.lock()?;
@@ -2163,6 +2170,7 @@ where
                         ring_id,
                         sender_uuid,
                         group_call::RingUpdate::ExpiredRequest,
+                        metadata,
                     );
                     Ok(())
                 });

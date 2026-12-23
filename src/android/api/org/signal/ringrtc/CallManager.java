@@ -805,15 +805,17 @@ public class CallManager {
    * @param localDeviceId   the local deviceId
    * @param message         the byte array of the actual message
    * @param messageAgeSec   the age of the message, in seconds
+   * @param messageTimestamp an application-defined timestamp for the message, or null if none
    *
    * @throws CallException for native code failures
    *
    */
-  public void receivedCallMessage(@NonNull UUID    senderUuid,
-                                  @NonNull Integer senderDeviceId,
-                                  @NonNull Integer localDeviceId,
-                                  @NonNull byte[]  message,
-                                  @NonNull Long    messageAgeSec)
+  public void receivedCallMessage(@NonNull  UUID    senderUuid,
+                                  @NonNull  Integer senderDeviceId,
+                                  @NonNull  Integer localDeviceId,
+                                  @NonNull  byte[]  message,
+                                  @NonNull  Long    messageAgeSec,
+                                  @Nullable Long    messageTimestamp)
     throws CallException
   {
     checkCallManagerExists();
@@ -825,7 +827,8 @@ public class CallManager {
                                senderDeviceId,
                                localDeviceId,
                                message,
-                               messageAgeSec);
+                               messageAgeSec,
+                               messageTimestamp);
   }
 
   /**
@@ -1672,9 +1675,9 @@ public class CallManager {
   // Group Calls
 
   @CalledByNative
-  private void groupCallRingUpdate(@NonNull byte[] groupId, long ringId, @NonNull byte[] sender, int state) {
+  private void groupCallRingUpdate(@NonNull byte[] groupId, long ringId, @NonNull byte[] sender, int state, @Nullable Long messageTimestamp) {
     Log.i(TAG, "groupCallRingUpdate():");
-    observer.onGroupCallRingUpdate(groupId, ringId, Util.getUuidFromBytes(sender), RingUpdate.values()[state]);
+    observer.onGroupCallRingUpdate(groupId, ringId, Util.getUuidFromBytes(sender), RingUpdate.values()[state], messageTimestamp);
   }
 
   @CalledByNative
@@ -2513,8 +2516,11 @@ public class CallManager {
      * @param ringId  uniquely identifies the original ring request
      * @param sender  the user responsible for the update (which may be the local user)
      * @param update  the updated state to handle
+     * @param messageTimestamp  the timestamp passed to {@link CallManager#receivedCallMessage} with the
+     *                          message that caused this update, or that started the ring if it
+     *                          timed out
      */
-    void onGroupCallRingUpdate(@NonNull byte[] groupId, long ringId, @NonNull UUID sender, RingUpdate update);
+    void onGroupCallRingUpdate(@NonNull byte[] groupId, long ringId, @NonNull UUID sender, RingUpdate update, @Nullable Long messageTimestamp);
   }
 
   /**
@@ -2639,7 +2645,8 @@ public class CallManager {
                                     int    senderDeviceId,
                                     int    localDeviceId,
                                     byte[] message,
-                                    long   messageAgeSec)
+                                    long   messageAgeSec,
+                                    @Nullable Long messageTimestamp)
     throws CallException;
 
   private native

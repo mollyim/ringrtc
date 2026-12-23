@@ -43,8 +43,8 @@ use crate::{
         sfu::{self, DemuxId, GroupMember, PeekArgs, PeekInfo, UserId},
     },
     native::{
-        CallState, CallStateHandler, GroupUpdate, GroupUpdateHandler, NativeCallContext,
-        NativePlatform, PeerId, RejectReason, SignalingSender,
+        CallMessageMetadata, CallState, CallStateHandler, GroupUpdate, GroupUpdateHandler,
+        NativeCallContext, NativePlatform, PeerId, RejectReason, SignalingSender,
     },
     webrtc::{
         media::{AudioTrack, VideoFrame, VideoPixelFormat, VideoSink, VideoSource, VideoTrack},
@@ -1335,6 +1335,10 @@ fn receivedCallMessage(mut cx: FunctionContext) -> JsResult<JsValue> {
     let local_device_id = cx.argument::<JsNumber>(2)?.value(&mut cx) as DeviceId;
     let data = cx.argument::<JsUint8Array>(3)?.as_slice(&cx).to_vec();
     let message_age_sec = cx.argument::<JsNumber>(4)?.value(&mut cx) as u64;
+    let metadata = CallMessageMetadata {
+        received_at_counter: cx.argument::<JsNumber>(5)?.value(&mut cx),
+        received_at_date: cx.argument::<JsNumber>(6)?.value(&mut cx),
+    };
 
     with_call_endpoint(&mut cx, |endpoint| {
         endpoint.call_manager.received_call_message(
@@ -1343,6 +1347,7 @@ fn receivedCallMessage(mut cx: FunctionContext) -> JsResult<JsValue> {
             local_device_id,
             data,
             Duration::from_secs(message_age_sec),
+            metadata,
         );
         Ok(())
     })
@@ -3172,6 +3177,7 @@ fn processEvents(mut cx: FunctionContext) -> JsResult<JsValue> {
                 ring_id,
                 sender_id,
                 update,
+                metadata,
             }) => {
                 let method_name = "groupCallRingUpdate";
 
@@ -3180,6 +3186,8 @@ fn processEvents(mut cx: FunctionContext) -> JsResult<JsValue> {
                     JsBigInt::from_i64(&mut cx, ring_id.into()).upcast(),
                     JsUint8Array::from_slice(&mut cx, sender_id.as_slice())?.upcast(),
                     cx.number(update as i32).upcast(),
+                    cx.number(metadata.received_at_counter).upcast(),
+                    cx.number(metadata.received_at_date).upcast(),
                 ];
                 let method = observer.get::<JsFunction, _, _>(&mut cx, method_name)?;
                 method.call(&mut cx, observer, args)?;

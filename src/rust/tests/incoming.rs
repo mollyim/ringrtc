@@ -1719,7 +1719,14 @@ fn group_call_ring() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender_id.clone(), 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        sender_id.clone(),
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        "ring".to_owned(),
+    );
     cm.synchronize().expect(error_line!());
 
     let ring_updates = cm
@@ -1733,7 +1740,8 @@ fn group_call_ring() {
                     group_id,
                     ring_id,
                     sender_id,
-                    update: group_call::RingUpdate::Requested
+                    update: group_call::RingUpdate::Requested,
+                    metadata: "ring".to_owned(),
                 },
                 update
             );
@@ -1774,6 +1782,7 @@ fn group_call_ring_expired() {
         2,
         buf,
         ringrtc::core::call_manager::MAX_MESSAGE_AGE + Duration::from_millis(1),
+        "ring".to_owned(),
     );
     cm.synchronize().expect(error_line!());
 
@@ -1788,7 +1797,8 @@ fn group_call_ring_expired() {
                     group_id,
                     ring_id,
                     sender_id,
-                    update: group_call::RingUpdate::ExpiredRequest
+                    update: group_call::RingUpdate::ExpiredRequest,
+                    metadata: "ring".to_owned(),
                 },
                 update
             );
@@ -1826,7 +1836,14 @@ fn group_call_ring_busy_in_direct_call() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender_id.clone(), 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        sender_id.clone(),
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        "ring".to_owned(),
+    );
     cm.synchronize().expect(error_line!());
 
     let ring_updates = cm
@@ -1840,7 +1857,8 @@ fn group_call_ring_busy_in_direct_call() {
                     group_id: group_id.clone(),
                     ring_id,
                     sender_id,
-                    update: group_call::RingUpdate::BusyLocally
+                    update: group_call::RingUpdate::BusyLocally,
+                    metadata: "ring".to_owned(),
                 },
                 update
             );
@@ -1917,7 +1935,14 @@ fn group_call_ring_busy_in_group_call() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender_id.clone(), 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        sender_id.clone(),
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        "ring".to_owned(),
+    );
     cm.synchronize().expect(error_line!());
 
     let ring_updates = cm
@@ -1931,7 +1956,8 @@ fn group_call_ring_busy_in_group_call() {
                     group_id: group_id.clone(),
                     ring_id,
                     sender_id,
-                    update: group_call::RingUpdate::BusyLocally
+                    update: group_call::RingUpdate::BusyLocally,
+                    metadata: "ring".to_owned(),
                 },
                 update
             );
@@ -1996,7 +2022,14 @@ fn group_call_ring_responses() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender_id.clone(), 1, 2, buf.clone(), Duration::ZERO);
+    cm.received_call_message(
+        sender_id.clone(),
+        1,
+        2,
+        buf.clone(),
+        Duration::ZERO,
+        "declined".to_owned(),
+    );
     cm.synchronize().expect(error_line!());
 
     let ring_updates = cm
@@ -2012,7 +2045,14 @@ fn group_call_ring_responses() {
     cm.set_self_uuid(sender_id.clone()).expect(error_line!());
 
     // Okay, try again.
-    cm.received_call_message(sender_id.clone(), 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        sender_id.clone(),
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        "declined".to_owned(),
+    );
     cm.synchronize().expect(error_line!());
 
     let ring_updates = cm
@@ -2027,7 +2067,8 @@ fn group_call_ring_responses() {
                     group_id: group_id.clone(),
                     ring_id,
                     sender_id: sender_id.clone(),
-                    update: group_call::RingUpdate::DeclinedOnAnotherDevice
+                    update: group_call::RingUpdate::DeclinedOnAnotherDevice,
+                    metadata: "declined".to_owned(),
                 },
                 update
             );
@@ -2049,7 +2090,7 @@ fn group_call_ring_responses() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender_id, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender_id, 1, 2, buf, Duration::ZERO, "ringing".to_owned());
     cm.synchronize().expect(error_line!());
 
     let ring_updates = cm
@@ -2086,7 +2127,14 @@ fn group_call_ring_timeout() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender_id.clone(), 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        sender_id.clone(),
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        "ring".to_owned(),
+    );
     cm.synchronize().expect(error_line!());
 
     let ring_updates = cm
@@ -2100,7 +2148,8 @@ fn group_call_ring_timeout() {
                     group_id: group_id.clone(),
                     ring_id,
                     sender_id: sender_id.clone(),
-                    update: group_call::RingUpdate::Requested
+                    update: group_call::RingUpdate::Requested,
+                    metadata: "ring".to_owned(),
                 },
                 update
             );
@@ -2124,7 +2173,8 @@ fn group_call_ring_timeout() {
                     group_id: group_id.clone(),
                     ring_id,
                     sender_id,
-                    update: group_call::RingUpdate::ExpiredRequest
+                    update: group_call::RingUpdate::ExpiredRequest,
+                    metadata: "ring".to_owned(),
                 },
                 update
             );

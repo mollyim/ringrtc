@@ -172,7 +172,9 @@ export class CallingClass {
     groupIdBytes: Uint8Array<ArrayBuffer>,
     ringId: bigint,
     ringerBytes: Uint8Array<ArrayBuffer>,
-    update: RingUpdate
+    update: RingUpdate,
+    receivedAtCounter: number,
+    receivedAtDate: number
   ): void {
     log('handleGroupCallRingUpdate');
   }

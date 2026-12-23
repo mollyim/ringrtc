@@ -140,6 +140,7 @@ impl Platform for IosPlatform {
     type AppIncomingMedia = MediaStream;
     type AppRemotePeer = IosCallData;
     type AppCallContext = IosCallContext;
+    type AppCallMessageMetadata = ();
 
     fn on_start_call(
         &self,
@@ -600,6 +601,7 @@ impl Platform for IosPlatform {
         ring_id: group_call::RingId,
         sender: UserId,
         update: group_call::RingUpdate,
+        _metadata: Self::AppCallMessageMetadata,
     ) {
         let group_id = app_slice_from_bytes(Some(&group_id));
         let sender = app_slice_from_bytes(Some(&sender));

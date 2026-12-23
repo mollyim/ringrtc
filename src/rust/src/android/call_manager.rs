@@ -18,7 +18,7 @@ use rand::rand_core::UnwrapErr;
 
 use crate::{
     android::{
-        android_platform::{AndroidCallContext, AndroidPlatform},
+        android_platform::{AndroidCallContext, AndroidCallMessageMetadata, AndroidPlatform},
         error::AndroidError,
         logging::init_logging,
     },
@@ -453,6 +453,7 @@ pub fn received_busy(
 }
 
 /// Application notification of received call message.
+#[allow(clippy::too_many_arguments)]
 pub fn received_call_message(
     env: &Env,
     call_manager: *mut AndroidCallManager,
@@ -461,6 +462,7 @@ pub fn received_call_message(
     local_device_id: DeviceId,
     message: JByteArray,
     message_age_sec: u64,
+    message_timestamp: Option<jlong>,
 ) -> Result<()> {
     let call_manager = unsafe { ptr_as_mut(call_manager)? };
 
@@ -484,6 +486,7 @@ pub fn received_call_message(
         local_device_id,
         message,
         Duration::from_secs(message_age_sec),
+        AndroidCallMessageMetadata { message_timestamp },
     );
     Ok(())
 }

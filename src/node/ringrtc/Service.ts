@@ -543,7 +543,9 @@ export class RingRTCType {
         groupId: GroupId,
         ringId: bigint,
         sender: GroupCallUserId,
-        update: RingUpdate
+        update: RingUpdate,
+        receivedAtCounter: number,
+        receivedAtDate: number
       ) => void)
     | null = null;
 
@@ -1677,10 +1679,19 @@ export class RingRTCType {
     groupId: GroupId,
     ringId: bigint,
     sender: GroupCallUserId,
-    state: RingUpdate
+    state: RingUpdate,
+    receivedAtCounter: number,
+    receivedAtDate: number
   ): void {
     if (this.handleGroupCallRingUpdate) {
-      this.handleGroupCallRingUpdate(groupId, ringId, sender, state);
+      this.handleGroupCallRingUpdate(
+        groupId,
+        ringId,
+        sender,
+        state,
+        receivedAtCounter,
+        receivedAtDate
+      );
     } else {
       this.logError('RingRTC.handleGroupCallRingUpdate is not set!');
     }
@@ -1967,7 +1978,9 @@ export class RingRTCType {
         options.remoteDeviceId,
         options.localDeviceId,
         data,
-        options.ageSec
+        options.ageSec,
+        options.receivedAtCounter,
+        options.receivedAtDate
       );
     }
   }
@@ -3378,7 +3391,9 @@ export type CallManager = {
     remoteDeviceId: DeviceId,
     localDeviceId: DeviceId,
     data: Uint8Array<ArrayBuffer>,
-    messageAgeSec: number
+    messageAgeSec: number,
+    receivedAtCounter: number,
+    receivedAtDate: number
   ): void;
 
   receivedHttpResponse(

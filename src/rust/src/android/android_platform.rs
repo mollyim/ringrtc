@@ -100,6 +100,15 @@ unsafe impl Sync for AndroidCallContext {}
 unsafe impl Send for AndroidCallContext {}
 impl PlatformItem for AndroidCallContext {}
 
+/// Application metadata about a received call message.
+#[derive(Clone, Copy, Debug)]
+pub struct AndroidCallMessageMetadata {
+    /// An application-defined timestamp.
+    pub message_timestamp: Option<jlong>,
+}
+
+impl PlatformItem for AndroidCallMessageMetadata {}
+
 impl AndroidCallContext {
     pub fn new(platform: AndroidPlatform, jni_call_context: Global<JObject<'static>>) -> Self {
         Self {
@@ -171,6 +180,7 @@ impl Platform for AndroidPlatform {
     type AppIncomingMedia = AndroidMediaStream;
     type AppRemotePeer = AndroidGlobalRef;
     type AppCallContext = AndroidCallContext;
+    type AppCallMessageMetadata = AndroidCallMessageMetadata;
 
     fn on_start_call(
         &self,
@@ -823,6 +833,7 @@ impl Platform for AndroidPlatform {
         ring_id: group_call::RingId,
         sender: UserId,
         update: group_call::RingUpdate,
+        metadata: Self::AppCallMessageMetadata,
     ) {
         info!("group_call_ring_update():");
 
@@ -831,6 +842,8 @@ impl Platform for AndroidPlatform {
             let ring_id = jlong::from(ring_id);
             let sender = JObject::from(env.byte_array_from_slice(&sender)?);
             let update = update as jint;
+            let message_timestamp =
+                self.get_optional_long_object(env, metadata.message_timestamp)?;
 
             let result = jni_call_method!(
                 env,
@@ -841,6 +854,7 @@ impl Platform for AndroidPlatform {
                     ring_id => long,
                     sender => [byte],
                     update => int,
+                    message_timestamp => java.lang.Long,
                 ) -> void
             );
             if result.is_err() {
@@ -1536,16 +1550,25 @@ impl AndroidPlatform {
         }
     }
 
+    // Converts Option<jlong> to a Java Long.
+    fn get_optional_long_object<'local>(
+        &self,
+        env: &mut Env<'local>,
+        value: Option<jlong>,
+    ) -> Result<JObject<'local>> {
+        match value {
+            None => Ok(JObject::null()),
+            Some(value) => Ok(JLong::new(env, value)?.into()),
+        }
+    }
+
     // Converts Option<u32> to a Java Long.
     fn get_optional_u32_long_object<'local>(
         &self,
         env: &mut Env<'local>,
         value: Option<u32>,
     ) -> Result<JObject<'local>> {
-        match value {
-            None => Ok(JObject::null()),
-            Some(value) => Ok(JLong::new(env, value as jlong)?.into()),
-        }
+        self.get_optional_long_object(env, value.map(jlong::from))
     }
 
     // Converts Option<f32> to Java Float.

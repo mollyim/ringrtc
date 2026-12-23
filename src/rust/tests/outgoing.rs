@@ -3021,7 +3021,7 @@ fn group_call_ring_accepted() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO, Default::default());
     cm.synchronize().expect(error_line!());
 
     let group_call_id = context
@@ -3104,7 +3104,7 @@ fn group_call_ring_accepted_with_existing_call() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO, Default::default());
     cm.synchronize().expect(error_line!());
 
     let messages = cm
@@ -3177,7 +3177,7 @@ fn group_call_ring_too_old() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO, Default::default());
     cm.synchronize().expect(error_line!());
     cm.age_all_outstanding_group_rings(Duration::from_secs(600));
 
@@ -3223,7 +3223,14 @@ fn group_call_ring_message_age_does_not_affect_ring_expiration() {
         .expect("cannot fail encoding to Vec");
 
     // 45 seconds means the ring isn't expired yet...
-    cm.received_call_message(sender, 1, 2, buf, Duration::from_secs(45));
+    cm.received_call_message(
+        sender,
+        1,
+        2,
+        buf,
+        Duration::from_secs(45),
+        Default::default(),
+    );
     cm.synchronize().expect(error_line!());
     // ...and adding another 45 won't make it expire, since the ages don't stack.
     cm.age_all_outstanding_group_rings(Duration::from_secs(45));
@@ -3293,7 +3300,14 @@ fn group_call_ring_last_ring_wins() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender.clone(), 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        sender.clone(),
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        Default::default(),
+    );
     cm.synchronize().expect(error_line!());
 
     let second_message = protobuf::signaling::CallMessage {
@@ -3309,7 +3323,7 @@ fn group_call_ring_last_ring_wins() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO, Default::default());
     cm.synchronize().expect(error_line!());
 
     let group_call_id = context
@@ -3376,7 +3390,7 @@ fn group_call_ring_cancelled_locally_before_join() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO, Default::default());
     cm.synchronize().expect(error_line!());
     cm.cancel_group_ring(group_id.clone(), ring_id, None)
         .expect(error_line!());
@@ -3423,7 +3437,7 @@ fn group_call_ring_cancelled_by_ringer_before_join() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender.clone(), 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender.clone(), 1, 2, buf, Duration::ZERO, "ring".to_owned());
 
     let cancel_message = protobuf::signaling::CallMessage {
         ring_intention: Some(protobuf::signaling::call_message::RingIntention {
@@ -3438,9 +3452,27 @@ fn group_call_ring_cancelled_by_ringer_before_join() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO, "cancel".to_owned());
 
     cm.synchronize().expect(error_line!());
+
+    let ring_updates: Vec<_> = cm
+        .platform()
+        .expect(error_line!())
+        .take_group_call_ring_updates()
+        .into_iter()
+        .map(|u| (u.update, u.metadata))
+        .collect();
+    assert_eq!(
+        vec![
+            (group_call::RingUpdate::Requested, "ring".to_owned()),
+            (
+                group_call::RingUpdate::CancelledByRinger,
+                "cancel".to_owned()
+            ),
+        ],
+        ring_updates
+    );
 
     let group_call_id = context.create_group_call(group_id).expect(error_line!());
     cm.join(group_call_id);
@@ -3484,7 +3516,14 @@ fn group_call_ring_not_cancelled_by_different_sender() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(original_ringer, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        original_ringer,
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        Default::default(),
+    );
 
     // Receive a cancellation from a different sender
     let cancel_message = protobuf::signaling::CallMessage {
@@ -3500,7 +3539,14 @@ fn group_call_ring_not_cancelled_by_different_sender() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(different_sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(
+        different_sender,
+        1,
+        2,
+        buf,
+        Duration::ZERO,
+        Default::default(),
+    );
 
     cm.synchronize().expect(error_line!());
 
@@ -3566,7 +3612,7 @@ fn group_call_ring_cancelled_by_another_device_before_join() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(sender, 1, 2, buf, Duration::ZERO, Default::default());
 
     let cancel_message = protobuf::signaling::CallMessage {
         ring_response: Some(protobuf::signaling::call_message::RingResponse {
@@ -3581,7 +3627,7 @@ fn group_call_ring_cancelled_by_another_device_before_join() {
         .encode(&mut buf)
         .expect("cannot fail encoding to Vec");
 
-    cm.received_call_message(self_uuid, 1, 2, buf, Duration::ZERO);
+    cm.received_call_message(self_uuid, 1, 2, buf, Duration::ZERO, Default::default());
     cm.synchronize().expect(error_line!());
 
     let group_call_id = context.create_group_call(group_id).expect(error_line!());
