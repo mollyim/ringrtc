@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.79.0
+
+- Accept and echo message metadata for group call rings
+
+- CI: move checks into scripts and add a Dockerfile for build & test
+  - Use .sh for all shell scripts
+  - Use c_char in Rust_removeIceCandidates for platform compatibility
+  - Pin more tool versions in config/tools.properties
+
+- Desktop: Don't use a failed audio warmup stream
+
+- Propagate audio device permission and other errors
+
+- Android: Remove the hardcoded encoding blocklist
+
+- Fix audio adaptation parameter naming
+
 ## v2.78.2
 
 - Android: Update proguard rules for webrtc 158
@@ -58,30 +75,30 @@
 
 ## v2.75.0
 
-  - Android: Support hardware H.265 video codecs
+- Android: Support hardware H.265 video codecs
 
-  - Remove legacy bidirectional codec support
+- Remove legacy bidirectional codec support
 
-  - Improve call session teardown flow
+- Improve call session teardown flow
 
-  - Import RingRTCFfi internally in SignalRingRTC
+- Import RingRTCFfi internally in SignalRingRTC
 
-  - Call statistics and summary fixes
+- Call statistics and summary fixes
 
-  - Update to webrtc 8037e
-    - Add H265 support in RFFI and set Android H265 config
-    - Cleanup dred operations
-    - Remove legacy "bidirectional" codec support
-    - Make dred compatible with smart/partial flushing
-    - Fix Xcode 27 builds
+- Update to webrtc 8037e
+  - Add H265 support in RFFI and set Android H265 config
+  - Cleanup dred operations
+  - Remove legacy "bidirectional" codec support
+  - Make dred compatible with smart/partial flushing
+  - Fix Xcode 27 builds
 
-  - Call Sim: Add various tests for smart flusing and audio adaptation
+- Call Sim: Add various tests for smart flusing and audio adaptation
 
-  - Build: Skip bundling libringrtc.a for Android
+- Build: Skip bundling libringrtc.a for Android
 
-  - CI: Speed up default workspace and webrtc-sys builds
+- CI: Speed up default workspace and webrtc-sys builds
 
-  - CI: Pin jobs to Ubuntu 24.04, until 26.04 support
+- CI: Pin jobs to Ubuntu 24.04, until 26.04 support
 
 ## v2.74.0
 
